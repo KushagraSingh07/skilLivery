@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --color-black: #000000;
+  --color-dark-gray: #1A1A1A;
+  --color-red-accent: #D72638;
+  --color-white: #FFFFFF;
+  --color-secondary-grey: #7E7E7E;
+  
+  /* Cyberpunk theme */
+  --cyberpunk-cyan: #00FFF0;
+  --cyberpunk-magenta: #FF00FF;
+  --cyberpunk-yellow: #FFFF00;
+  
+  /* Retro theme */
+  --retro-red: #D72638;
+  --retro-cream: #F5E6D3;
+  
+  /* Zen theme */
+  --zen-green: #86EFAC;
+  --zen-white: #FAFAFA;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--color-dark-gray);
+  color: var(--color-white);
+  overflow-x: hidden;
+}
+
+h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+button {
+  font-family: 'Inter', sans-serif;
+}
+
+.app-container {
+  min-height: 100vh;
+  background: var(--color-black);
+  position: relative;
+  padding-bottom: 80px;
+}
+
+.screen-content {
+  min-height: calc(100vh - 80px);
+}
+
+/* Theme variations */
+.app-container.cyberpunk {
+  background: linear-gradient(180deg, #000000 0%, #1A0033 100%);
+}
+
+.app-container.retro {
+  background: var(--color-black);
+}
+
+.app-container.zen {
+  background: linear-gradient(180deg, #FAFAFA 0%, #E5E7EB 100%);
+}
+
+/* Cyberpunk glow effect */
+.cyberpunk .glow-button {
+  box-shadow: 0 0 20px var(--cyberpunk-cyan), 0 0 40px var(--cyberpunk-cyan);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--cyberpunk-cyan), 0 0 40px var(--cyberpunk-cyan);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--cyberpunk-cyan), 0 0 60px var(--cyberpunk-cyan);
+  }
+}
+
+/* Retro VHS effect */
+.retro::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.3;
+}
+
+/* Zen minimal style */
+.zen * {
+  color: #1F2937;
+}
+
+.zen .card {
+  box-shadow: none !important;
+  border: 1px solid #E5E7EB;
+}
